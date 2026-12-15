@@ -1,0 +1,8 @@
+Nuntidux
+Copyright 2026 Sublime Technologies Limited (registered in Scotland, company number SC906095)
+
+Licensed under the Apache License, Version 2.0 (see LICENSE).
+
+Parts of src/transport (room codes, ICE helpers, PeerJS host/guest and the
+same-browser channel) are adapted from Mappadux (dynamic-map-renderer-v2),
+Copyright (c) 2026 FrunkQ, originally under the MIT licence.

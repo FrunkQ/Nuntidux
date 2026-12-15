@@ -75,7 +75,20 @@ Any window on any client can be a screen. Local and remote screens behave the sa
 
 `nuntidux/stubs`: `FakeDice`, `fakePuckPress`, `LoggingDevice`, `fakeShuffler`, `FakeCamera` (renders from an image the app supplies, such as the Ludidux mockup board). A fake screen is any browser window. Real drivers come when hardware is chosen.
 
-## 9. Message catalogue
+## 9. Transport
+
+`nuntidux/transport`, lifted from Mappadux (`src/p2p`, MIT, same author) and reshaped so every app gets the same thing: a `Link` (`send`, `onReceive`, `close`) per connection, and `Connection` on top of it for hello, seq/epoch and resync.
+
+- **PeerJS host** (`PeerHost`): registers the room code as its peer id (picks a new word code if it is taken; rebuilds the peer after a broker drop, keeping the code). Gives the app **one Link per guest**, keyed by the guest's stable `clientId`, with `onGuestOpen` / `onGuestClose` / `onGuestBlocked` (ICE failed: only the host can fix it by adding a relay). It never broadcasts; the app decides what each guest gets.
+- **PeerJS guest** (`PeerGuest`): one Link for its whole life; reconnects with backoff (2, 4, 8, 16, then 30 s); `resume()` / `watchVisibility()` reconnect after more than 10 s hidden, because phone sleep often kills the channel without a close event.
+- **Same-browser windows** (`LocalHost`, `LocalGuest`): BroadcastChannel with addressed frames, so the host still gets one Link per window. Pings both ways; silence for 10 s counts as gone. Only reaches the same browser profile and origin.
+- **Room codes and join links**: `generateRoomCode`, `buildJoinUrl` / `parseJoinUrl` (`<page>?instance=&ice=#room-code`).
+- **Relays**: `peerConfigFor`, the `ice=` param, `iceVerdict`, and `ManagedRelay` (optional short-lived TURN credentials; never blocks a connection).
+- **No PeerJS dependency**: the app passes a factory, `(id, opts) => id ? new Peer(id, opts) : new Peer(opts)`, so the same code runs in browsers, on the Pi (a node-datachannel build) or in tests.
+- **Offline tables**: pass `server: {host, port, path}` to point both sides at a local PeerJS server (for example `npx peer --port 9000` on the Pi or games PC).
+- Not lifted: Mappadux's chunked map-blob transfer. In the suite images travel by reference.
+
+## 10. Message catalogue
 
 Generated from `src/families` at 0.1.0.
 
@@ -130,9 +143,8 @@ Generated from `src/families` at 0.1.0.
 | notes | `notes.update` | event |  |
 | pointer | `pointer.move` | event, lossy | Unreliable, unordered channel; drop anything older than the newest seen (LatestOnly). |
 
-## 10. Not decided here
+## 11. Not decided here
 
-- Lifting Mappadux's PeerJS transport (Host, Guest, LocalChannel), with a local PeerJS server option for offline tables. Planned as the next step; `Link` is the seam it plugs into.
 - Mensadux's answer to R7 (whether `hello.endpoints` fits how it describes its devices, or it prefers `device.capabilities` only).
 - Card handler parameters (parked; `device.*` stays generic).
 - The rule pack format. Alex wants it reusable everywhere; whether it lives here or in Ludidux is open.

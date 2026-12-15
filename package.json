@@ -8,14 +8,38 @@
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
   "exports": {
-    ".": { "types": "./dist/index.d.ts", "default": "./dist/index.js" },
-    "./families/*": { "types": "./dist/families/*.d.ts", "default": "./dist/families/*.js" },
-    "./screen": { "types": "./dist/screen/index.d.ts", "default": "./dist/screen/index.js" },
-    "./topology": { "types": "./dist/topology/index.d.ts", "default": "./dist/topology/index.js" },
-    "./stubs": { "types": "./dist/stubs/index.d.ts", "default": "./dist/stubs/index.js" },
-    "./transport": { "types": "./dist/transport/index.d.ts", "default": "./dist/transport/index.js" }
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./families/*": {
+      "types": "./dist/families/*.d.ts",
+      "default": "./dist/families/*.js"
+    },
+    "./screen": {
+      "types": "./dist/screen/index.d.ts",
+      "default": "./dist/screen/index.js"
+    },
+    "./topology": {
+      "types": "./dist/topology/index.d.ts",
+      "default": "./dist/topology/index.js"
+    },
+    "./stubs": {
+      "types": "./dist/stubs/index.d.ts",
+      "default": "./dist/stubs/index.js"
+    },
+    "./transport": {
+      "types": "./dist/transport/index.d.ts",
+      "default": "./dist/transport/index.js"
+    }
   },
-  "files": ["dist", "src", "docs", "LICENSE", "NOTICE"],
+  "files": [
+    "dist",
+    "src",
+    "docs",
+    "LICENSE",
+    "NOTICE"
+  ],
   "scripts": {
     "build": "tsc -p tsconfig.build.json",
     "prepare": "tsc -p tsconfig.build.json",
@@ -28,6 +52,7 @@
   },
   "devDependencies": {
     "@types/node": "^22.10.0",
+    "peerjs": "^1.5.5",
     "typescript": "^5.7.0",
     "vitest": "^3.0.0"
   },

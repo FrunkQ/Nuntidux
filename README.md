@@ -35,7 +35,7 @@ if (r.status === 'ok') handle(r.message); // unknown types come back as 'ignored
 | `src/envelope.ts`, `src/hello.ts`, `src/sequence.ts`, `src/version.ts` | Envelope, hello and capabilities, seq/epoch resync, version check |
 | `src/families/` | One file per family: connection, game, table, camera, project, device, screen, later chains (capture, notes, pointer) |
 | `src/geometry.ts` | edgeMm and planeMm helpers, homographies, polygons |
-| `src/transport/` | Transport-neutral `Connection` over a `Link`; in-memory link for tests |
+| `src/transport/` | `Link` and `Connection`; PeerJS host and guest (one link per guest, reconnect, resume after sleep); same-browser BroadcastChannel path; room codes, join links, relays. Lifted from Mappadux |
 | `src/screen/` | `ScreenRouter`: base slots, allowlist and audiences, `project.*` fan-out |
 | `src/topology/` | Nodes and endpoints, table profiles, feature switch-off, camera choice (provisional) |
 | `src/stubs/` | Placeholder drivers: dice, pucks, logging device, shuffler, camera |
